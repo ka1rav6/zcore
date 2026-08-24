@@ -292,6 +292,7 @@ pub fn Tensor(comptime T: type) type {
             errdefer self._allocator.free(shape_copy);
 
             return Self{
+                ._owns_memory = false,
                 ._data = self._data,
                 ._allocator = self._allocator,
                 ._shape = shape_copy,
